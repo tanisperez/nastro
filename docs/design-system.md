@@ -120,7 +120,7 @@ their shape; the color comes from the skin.
 
 ## Chrome palette
 
-Postino's design system (`~/dev/postino/docs/design-system.md`), the same tokens in
+Postino's design system (`~/dev/vesper/postino/docs/design-system.md`), the same tokens in
 `theme/palette.rs`: `bg`, `surface`, `raised`, `overlay`, `border`, `border_strong`, `fg`,
 `fg_muted`, `fg_subtle`, `accent` (indigo), `accent_fg`, `accent_text`, `accent_subtle`,
 `hover`, `warning`, `danger`, and the two-layer shadow. Preferences uses 28 px choice chips:
