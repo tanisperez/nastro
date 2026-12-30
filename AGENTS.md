@@ -8,7 +8,7 @@ only adds what is specific to Nastro, and wins where the two differ.
 
 @~/.claude/rust/RULES.md
 
-Nastro does not use telaio yet: its migration is tracked in tanisperez/postino#139. Until then,
+Nastro does not use telaio yet: its migration is tracked in #3. Until then,
 where the shared rules say telaio, the app's own `theme/` and `views/components/` apply, and a fix
 to one of those components should be made in telaio too.
 
@@ -20,20 +20,20 @@ snapping. Written in Rust with the `gpui` crate. Target platforms: Linux, Window
 account, no cloud, no telemetry: it plays local files.
 
 It is a desktop project, unrelated to the Expo mobile apps in `~/dev`. Do not reuse the
-Expo/React Native conventions here. Its sister project is Postino (`~/dev/postino`), a desktop
+Expo/React Native conventions here. Its sister project is Postino (`~/dev/vesper/postino`), a desktop
 HTTP client with the same stack: when in doubt about a convention, Postino's `AGENTS.md` and
 `docs/` are the reference, and lessons learned there apply here too.
 
 ## Decisions taken
 
-- Design system: the shared [telaio](https://github.com/tanisperez/telaio) crate, with Postino
-  and Vano (decided 2026-10-18, tanisperez/postino#139). Nastro's skin layer stays here; the app
+- Design system: the shared [telaio](https://github.com/tanisperez/telaio) crate, with the
+  other apps (decided 2026-10-18). Nastro's skin layer stays here; the app
   chrome moves to telaio when Nastro is migrated.
 - Name: **Nastro** (Italian for "tape", as in cassette tape). Never use Winamp, AIMP or any
   other player's name, logo or imagery. Mentioning that Nastro can import classic skins is fine.
 - Stack: Rust (edition 2024, stable toolchain) + `gpui` through
-  [`gpui-kit`](https://crates.io/crates/gpui-kit) 0.7.0, which pins `gpui-pre` 0.3.7, the same
-  versions as Postino (the `Cargo.lock` started from Postino's). `cargo tree -d --depth 0 | grep
+  [`gpui-kit`](https://crates.io/crates/gpui-kit) 0.7.0, which pins `gpui-pre` 0.3.7. The other apps
+  are on newer versions, so their code may not compile here as it is. `cargo tree -d --depth 0 | grep
   gpui` must stay empty.
 - Two visual layers. The **skin** (player, equalizer, playlist and their shade bars) is data
   loaded at runtime from a `skin.toml`; the app never hardcodes a skin color. The **app chrome**
@@ -48,8 +48,7 @@ HTTP client with the same stack: when in doubt about a convention, Postino's `AG
   cpal output), not `rodio`, so the equalizer, the visualizer and gapless playback are under our
   control. Details in `docs/audio.md`.
 - License: Apache-2.0 (`LICENSE`, `license` in `[workspace.package]`), like Postino.
-- GitHub repository: `tanisperez/nastro`, confirmed on 2026-10-14. Release work is tracked
-  with a milestone and issues there once the repository exists.
+- GitHub repository: `tanisperez/nastro`. Release work is tracked with a milestone and issues there.
 
 ## Pending decisions (ask before choosing)
 
